@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sai Nikhitha Sampenga — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --accent: #1a56db;
+    --accent-light: #eff6ff;
+    --accent-mid: #1e40af;
+    --page: #ffffff;
+    --surface: #f8f9fb;
+    --surface2: #f0f2f5;
+    --border: #e4e7ec;
+    --border-strong: #c9cdd6;
+    --text: #0f172a;
+    --muted: #64748b;
+    --hint: #94a3b8;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--page); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+
+  /* NAV */
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 5rem; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); z-index: 100; }
+  .nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.1rem; color: var(--text); }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 0.78rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; font-weight: 500; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta { background: var(--accent); color: #fff; border: none; padding: 0.52rem 1.3rem; border-radius: 6px; font-size: 0.78rem; font-family: 'DM Sans', sans-serif; cursor: pointer; font-weight: 500; letter-spacing: 0.04em; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--accent-mid); }
+
+  /* HERO */
+  .hero { min-height: 88vh; display: flex; align-items: center; padding: 5rem; border-bottom: 1px solid var(--border); }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; width: 100%; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--accent-light); border: 1px solid #bfdbfe; color: var(--accent); font-size: 0.7rem; padding: 0.3rem 0.9rem; border-radius: 4px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.75rem; font-weight: 500; }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2.6rem, 4vw, 4rem); line-height: 1.08; color: var(--text); margin-bottom: 1.5rem; }
+  .hero h1 span { color: var(--accent); }
+  .hero-desc { font-size: 0.97rem; color: var(--muted); line-height: 1.85; max-width: 460px; margin-bottom: 2.25rem; font-weight: 300; }
+  .hero-actions { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--accent); color: #fff; border: none; padding: 0.72rem 1.7rem; border-radius: 6px; font-size: 0.86rem; font-family: 'DM Sans', sans-serif; cursor: pointer; font-weight: 500; transition: background 0.2s; }
+  .btn-primary:hover { background: var(--accent-mid); }
+  .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border-strong); padding: 0.72rem 1.7rem; border-radius: 6px; font-size: 0.86rem; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* HERO PANEL */
+  .hero-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.75rem; }
+  .hero-panel-title { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hint); margin-bottom: 1.25rem; font-weight: 500; }
+  .info-row { display: flex; justify-content: space-between; align-items: center; padding: 0.7rem 0; border-bottom: 1px solid var(--border); font-size: 0.83rem; }
+  .info-row:last-child { border-bottom: none; }
+  .info-label { color: var(--muted); }
+  .info-value { color: var(--text); font-weight: 500; text-align: right; }
+  .info-badge { background: #dcfce7; color: #16a34a; font-size: 0.68rem; padding: 0.2rem 0.65rem; border-radius: 4px; font-weight: 500; }
+
+  /* SECTIONS */
+  section { padding: 5rem; }
+  .section-label { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; font-weight: 500; }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: clamp(1.7rem, 2.5vw, 2.3rem); color: var(--text); margin-bottom: 0.6rem; }
+  .section-sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 2.25rem; font-weight: 300; max-width: 520px; line-height: 1.7; }
+  .divider-line { width: 100%; height: 1px; background: var(--border); margin-bottom: 2.5rem; }
+
+  /* SKILLS */
+  .skills-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 3rem; }
+  .skill-pill { display: flex; align-items: center; gap: 0.45rem; background: var(--page); border: 1px solid var(--border); padding: 0.42rem 1rem; border-radius: 6px; font-size: 0.8rem; color: var(--text); transition: border-color 0.2s, color 0.2s; }
+  .skill-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .skill-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .roles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 1rem; }
+  .role-card { background: var(--page); border: 1px solid var(--border); border-radius: 10px; padding: 1.35rem; transition: border-color 0.2s; }
+  .role-card:hover { border-color: var(--accent); }
+  .role-icon { font-size: 1.25rem; margin-bottom: 0.65rem; }
+  .role-card h3 { font-size: 0.86rem; font-weight: 500; color: var(--text); margin-bottom: 0.3rem; }
+  .role-card p { font-size: 0.75rem; color: var(--muted); line-height: 1.6; }
+
+  /* EXPERIENCE */
+  .exp-section { background: var(--page); border-bottom: 1px solid var(--border); }
+  .exp-timeline { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; max-width: 780px; }
+  .exp-card { background: var(--page); padding: 1.7rem 2rem; display: grid; grid-template-columns: 46px 1fr; gap: 1.2rem; align-items: start; border-bottom: 1px solid var(--border); transition: background 0.2s; }
+  .exp-card:last-child { border-bottom: none; }
+  .exp-card:hover { background: var(--surface); }
+  .exp-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--accent-light); border: 1px solid #bfdbfe; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+  .exp-role { font-size: 0.93rem; font-weight: 500; color: var(--text); margin-bottom: 0.15rem; }
+  .exp-company { font-size: 0.82rem; color: var(--accent); margin-bottom: 0.22rem; }
+  .exp-meta { font-size: 0.72rem; color: var(--hint); margin-bottom: 0.65rem; }
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 0.38rem; }
+  .exp-tag { background: var(--surface2); color: var(--muted); font-size: 0.68rem; padding: 0.18rem 0.58rem; border-radius: 4px; border: 1px solid var(--border); }
+
+  /* EDUCATION */
+  .edu-section { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .edu-timeline { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; max-width: 780px; }
+  .edu-card { background: var(--page); border-bottom: 1px solid var(--border); padding: 1.45rem 2rem; display: grid; grid-template-columns: 46px 1fr; gap: 1.2rem; align-items: center; transition: background 0.2s; }
+  .edu-card:last-child { border-bottom: none; }
+  .edu-card:hover { background: var(--surface); }
+  .edu-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--accent-light); border: 1px solid #bfdbfe; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+  .edu-info h3 { font-size: 0.9rem; font-weight: 500; color: var(--text); margin-bottom: 0.18rem; }
+  .edu-info p { font-size: 0.77rem; color: var(--muted); margin-bottom: 0.38rem; }
+  .edu-badge { display: inline-block; background: var(--accent-light); color: var(--accent); font-size: 0.67rem; padding: 0.18rem 0.58rem; border-radius: 4px; font-weight: 500; }
+
+  /* PROJECTS */
+  .projects-section { background: var(--page); border-bottom: 1px solid var(--border); }
+  .projects-grid { display: grid; gap: 1.2rem; }
+  .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.9rem; display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: start; transition: border-color 0.2s; }
+  .project-card:hover { border-color: var(--accent); }
+  .project-tag { font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.55rem; font-weight: 500; }
+  .project-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: var(--text); margin-bottom: 0.65rem; }
+  .project-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.75; font-weight: 300; }
+  .project-metrics { display: flex; flex-direction: column; gap: 0.42rem; align-items: flex-end; }
+  .metric { background: var(--accent-light); color: var(--accent); font-size: 0.68rem; padding: 0.26rem 0.72rem; border-radius: 4px; font-weight: 500; white-space: nowrap; border: 1px solid #bfdbfe; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.42rem; margin-top: 1rem; }
+  .tech-tag { background: var(--surface2); color: var(--muted); font-size: 0.68rem; padding: 0.2rem 0.62rem; border-radius: 4px; border: 1px solid var(--border); }
+
+  /* CONTACT */
+  .contact-section { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .contact-text p { font-size: 0.92rem; color: var(--muted); line-height: 1.9; margin-bottom: 2rem; font-weight: 300; }
+  .contact-links { display: flex; flex-direction: column; gap: 0.85rem; }
+  .contact-link { display: flex; align-items: center; gap: 0.85rem; font-size: 0.86rem; color: var(--text); text-decoration: none; transition: color 0.2s; }
+  .contact-link:hover { color: var(--accent); }
+  .link-icon { width: 34px; height: 34px; background: var(--page); border: 1px solid var(--border); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 500; color: var(--accent); flex-shrink: 0; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-card { background: var(--page); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; text-align: center; }
+  .stat-number { font-family: 'DM Serif Display', serif; font-size: 2.1rem; color: var(--accent); display: block; }
+  .stat-label { font-size: 0.7rem; color: var(--hint); margin-top: 0.2rem; display: block; }
+
+  /* FOOTER */
+  footer { padding: 1.6rem 5rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-size: 0.76rem; color: var(--hint); }
+  .footer-name { color: var(--accent); font-weight: 500; }
+
+  @media (max-width: 900px) {
+    nav, section, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .hero { padding: 3rem 1.5rem; min-height: auto; }
+    .hero-grid, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .nav-links { display: none; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-metrics { flex-direction: row; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Sai Nikhitha Sampenga</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire me</button>
+</nav>
+
+<section class="hero" id="about">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-badge"><span class="badge-dot"></span>Open to opportunities</div>
+      <h1>SAI NIKHITHA<br><span>SAMPENGA</span></h1>
+      <p class="hero-desc">Data engineer & AI enthusiast passionate about building intelligent systems. Experienced in deep learning, graph neural networks, and data analytics — transforming raw data into meaningful decisions.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View projects</button>
+        <button class="btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in touch</button>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="hero-panel-title">Profile at a glance</div>
+      <div class="info-row"><span class="info-label">Status</span><span class="info-badge">Open to work</span></div>
+      <div class="info-row"><span class="info-label">Location</span><span class="info-value">Hyderabad, India</span></div>
+      <div class="info-row"><span class="info-label">Experience</span><span class="info-value">3 Internships</span></div>
+      <div class="info-row"><span class="info-label">Education</span><span class="info-value">B.Tech 2021–2025</span></div>
+      <div class="info-row"><span class="info-label">Focus areas</span><span class="info-value">AI · Data · DevOps</span></div>
+      <div class="info-row"><span class="info-label">Best result</span><span class="info-value">98% accuracy (MNIST)</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="skills-section" id="skills">
+  <div class="section-label">Expertise</div>
+  <div class="section-title">Skills & Tools</div>
+  <p class="section-sub">A blend of AI research, data engineering, and communication skills built through internships and academic projects.</p>
+  <div class="divider-line"></div>
+  <div class="skills-grid">
+    <div class="skill-pill"><span class="skill-dot"></span>Python</div>
+    <div class="skill-pill"><span class="skill-dot"></span>Data Analytics</div>
+    <div class="skill-pill"><span class="skill-dot"></span>Deep Learning</div>
+    <div class="skill-pill"><span class="skill-dot"></span>Machine Learning</div>
+    <div class="skill-pill"><span class="skill-dot"></span>Graph Neural Networks</div>
+    <div class="skill-pill"><span class="skill-dot"></span>DevOps</div>
+    <div class="skill-pill"><span class="skill-dot"></span>Public Speaking</div>
+    <div class="skill-pill"><span class="skill-dot"></span>CNN / SVM / Random Forest</div>
+    <div class="skill-pill"><span class="skill-dot"></span>Data Augmentation</div>
+    <div class="skill-pill"><span class="skill-dot"></span>Prompt Engineering</div>
+    <div class="skill-pill"><span class="skill-dot"></span>GCN / GraphSAGE</div>
+    <div class="skill-pill"><span class="skill-dot"></span>Microsoft Power BI</div>
+    <div class="skill-pill"><span class="skill-dot"></span>Android Development</div>
+  </div>
+  <div style="margin-top: 3rem;">
+    <div class="section-label">Looking for</div>
+    <div class="section-title" style="margin-bottom: 0.5rem;">Target Roles</div>
+    <p class="section-sub">Actively seeking full-time or internship roles in the following areas.</p>
+    <div class="roles-grid">
+      <div class="role-card"><div class="role-icon">🤖</div><h3>AI / ML Engineer</h3><p>Building and deploying intelligent models at scale.</p></div>
+      <div class="role-card"><div class="role-icon">🗄️</div><h3>Data Engineer</h3><p>Designing robust data pipelines and infrastructure.</p></div>
+      <div class="role-card"><div class="role-icon">📊</div><h3>Data Analyst</h3><p>Uncovering insights from complex datasets.</p></div>
+      <div class="role-card"><div class="role-icon">💬</div><h3>Prompt Engineer</h3><p>Crafting precise prompts for LLM-powered applications.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exp-section" id="experience">
+  <div class="section-label">Career</div>
+  <div class="section-title">Experience</div>
+  <p class="section-sub">Hands-on internship experience across AI research, data analytics, and mobile development.</p>
+  <div class="divider-line"></div>
+  <div class="exp-timeline">
+    <div class="exp-card">
+      <div class="exp-icon">🤖</div>
+      <div>
+        <div class="exp-role">AI Researcher</div>
+        <div class="exp-company">Aimhatch Consulting Pvt Ltd</div>
+        <div class="exp-meta">Internship · Jun 2025 – Dec 2025 · 7 months · Hyderabad, Telangana · On-site</div>
+        <div class="exp-tags"><span class="exp-tag">Artificial Intelligence</span><span class="exp-tag">Research</span><span class="exp-tag">Machine Learning</span></div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon">📊</div>
+      <div>
+        <div class="exp-role">Data Analyst</div>
+        <div class="exp-company">CODTECH IT Solutions</div>
+        <div class="exp-meta">Internship · Jan 2025 – Mar 2025 · 3 months · Remote</div>
+        <div class="exp-tags"><span class="exp-tag">Data Analysis</span><span class="exp-tag">Microsoft Power BI</span><span class="exp-tag">Python</span></div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon">📱</div>
+      <div>
+        <div class="exp-role">Android Developer</div>
+        <div class="exp-company">EduSkills Foundation®</div>
+        <div class="exp-meta">Internship · Jan 2024 – Mar 2024 · 3 months · Remote</div>
+        <div class="exp-tags"><span class="exp-tag">Mobile Application Development</span><span class="exp-tag">Android</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="edu-section" id="education">
+  <div class="section-label">Academic Background</div>
+  <div class="section-title">Education</div>
+  <p class="section-sub">A strong academic foundation in engineering and sciences.</p>
+  <div class="divider-line"></div>
+  <div class="edu-timeline">
+    <div class="edu-card">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-info"><h3>Sri Vasavi Engineering College</h3><p>Bachelor of Technology · 2021 – 2025</p><span class="edu-badge">B.Tech</span></div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon">📚</div>
+      <div class="edu-info"><h3>Sri Chaitanya College of Education</h3><p>Intermediate · 2019 – 2021</p><span class="edu-badge">Intermediate</span></div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon">🏫</div>
+      <div class="edu-info"><h3>Dr. K.K.R. Gowtham College of Education</h3><p>Secondary Education · 2018 – 2019</p><span class="edu-badge">Schooling</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="projects-section" id="projects">
+  <div class="section-label">Work</div>
+  <div class="section-title">Featured Projects</div>
+  <p class="section-sub">Academic and research projects applying deep learning and graph-based machine learning.</p>
+  <div class="divider-line"></div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div>
+        <div class="project-tag">Deep Learning · Computer Vision</div>
+        <h3>Handwritten Digits Recognition</h3>
+        <p>Developed a neural network model to accurately recognize handwritten digits from the MNIST dataset. Leveraged CNNs for feature extraction using convolutional and pooling layers to capture spatial hierarchies. Experimented with SVM and Random Forest for comparative performance analysis. Applied data augmentation techniques including rotation and scaling to improve model robustness and generalization.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span><span class="tech-tag">CNN</span><span class="tech-tag">SVM</span><span class="tech-tag">Random Forest</span><span class="tech-tag">MNIST</span><span class="tech-tag">Keras</span><span class="tech-tag">TensorFlow</span>
+        </div>
+      </div>
+      <div class="project-metrics"><div class="metric">98% accuracy</div><div class="metric">MNIST dataset</div><div class="metric">Sri Vasavi EC</div></div>
+    </div>
+    <div class="project-card">
+      <div>
+        <div class="project-tag">Graph ML · Recommendation Systems</div>
+        <h3>Market Basket Analysis using GNNs</h3>
+        <p>Built a graph-based recommendation system by modeling co-purchased items as nodes, with edges representing purchase relationships. Leveraged GCN and GraphSAGE architectures to learn rich item embeddings capturing complex co-purchase patterns. Applied edge pruning and normalization for graph quality enhancement, and implemented link prediction and clustering to generate accurate product recommendations.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span><span class="tech-tag">GCN</span><span class="tech-tag">GraphSAGE</span><span class="tech-tag">PyTorch Geometric</span><span class="tech-tag">Link Prediction</span><span class="tech-tag">Graph Clustering</span>
+        </div>
+      </div>
+      <div class="project-metrics"><div class="metric">GNN-based</div><div class="metric">Graph ML</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-text">
+      <div class="section-label">Get in touch</div>
+      <div class="section-title">Let's work together</div>
+      <p>I'm actively looking for roles in AI, data engineering, analytics, and prompt engineering. If you're building something interesting or have an opportunity that fits, I'd love to connect.</p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:sampengasainikitha2020@gmail.com">
+          <span class="link-icon">@</span>sampengasainikitha2020@gmail.com
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/sai-nikitha-sampenga/" target="_blank">
+          <span class="link-icon">in</span>linkedin.com/in/sai-nikitha-sampenga
+        </a>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card"><span class="stat-number">98%</span><span class="stat-label">Model accuracy</span></div>
+      <div class="stat-card"><span class="stat-number">2+</span><span class="stat-label">AI projects</span></div>
+      <div class="stat-card"><span class="stat-number">3</span><span class="stat-label">Internships</span></div>
+      <div class="stat-card"><span class="stat-number">∞</span><span class="stat-label">Curiosity</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & built for <span class="footer-name">Sai Nikhitha Sampenga</span></p>
+  <p>© 2025 · Open to work</p>
+</footer>
+
+</body>
+</html>
